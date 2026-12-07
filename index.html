@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los trabajos de Hércules | Informe de desarrollo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#11101a;--panel:#1b1925;--panel2:#24202c;--ink:#eee5d7;--muted:#b8ad9e;--gold:#c9a66b;--gold2:#8d704b;--line:#403646;--red:#c66c69;--green:#91a783}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#33243a 0,transparent 35%),var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.7}
+a{color:var(--gold)}.topbar{position:sticky;top:0;z-index:10;background:#11101aeF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px);padding:12px 5vw;display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{font-family:Cinzel,serif;letter-spacing:.12em;color:var(--gold);font-size:.9rem}.topbar nav{display:flex;gap:18px;flex-wrap:wrap}.topbar nav a{text-decoration:none;color:var(--muted);font-size:.82rem}.topbar nav a:hover{color:var(--gold)}
+.hero{min-height:76vh;display:grid;place-items:center;text-align:center;padding:90px 22px 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.hero:before,.hero:after{content:"";position:absolute;width:min(72vw,720px);height:min(72vw,720px);border:1px solid #8d704b66;border-radius:50%;pointer-events:none}.hero:after{width:min(79vw,790px);height:min(79vw,790px)}.eyebrow{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:.72rem}.hero h1{font-family:Cinzel,serif;font-weight:500;line-height:1.12;font-size:clamp(2.6rem,7vw,6.2rem);letter-spacing:.04em;margin:22px 0}.hero p{max-width:650px;color:var(--muted);margin:0 auto 28px}.ornament{width:150px;height:1px;background:var(--gold2);margin:28px auto}.btn{display:inline-block;background:var(--gold);color:#1b1720;text-decoration:none;padding:12px 22px;border-radius:2px;font-weight:700;letter-spacing:.08em;font-size:.8rem}.btn.secondary{background:transparent;border:1px solid var(--gold2);color:var(--gold);margin-left:8px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;max-width:1300px;margin:auto;padding:55px 28px}.sidebar{position:sticky;top:82px;align-self:start;border-left:1px solid var(--line);padding-left:18px}.sidebar strong{font-family:Cinzel;color:var(--gold);font-size:.82rem;letter-spacing:.1em}.sidebar a{display:block;color:var(--muted);text-decoration:none;font-size:.82rem;padding:5px 0}.sidebar a:hover{color:var(--gold)}main{min-width:0;max-width:900px}.section{padding:0 0 54px;margin-bottom:48px;border-bottom:1px solid var(--line);scroll-margin-top:95px}.section h2{font-family:Cinzel,serif;color:var(--gold);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:500;margin:0 0 22px}.section h3{font-family:Cinzel,serif;color:#e4c997;font-size:1.2rem;font-weight:500;margin:32px 0 12px}.section h4{color:#e4c997;margin:22px 0 8px}.lead{font-size:1.08rem;color:#e4d8c7}.muted{color:var(--muted)}.callout{border-left:3px solid var(--gold);background:#201c28;padding:16px 20px;margin:22px 0;color:#d8cbbb}.level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}.level{background:linear-gradient(145deg,#282230,#1a1822);border:1px solid var(--line);padding:20px}.level .num{color:var(--gold);font-family:Cinzel;font-size:.8rem;letter-spacing:.15em}.level h4{font-family:Cinzel;margin:7px 0;color:var(--ink)}.level p{font-size:.9rem;color:var(--muted);margin:0}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.9rem}th,td{text-align:left;padding:12px 13px;border:1px solid var(--line);vertical-align:top}th{background:#2a2431;color:#e5c991;font-weight:600}td{background:#1b1925;color:#d8cfc3}tr:nth-child(even) td{background:#211d29}.table-wrap{overflow-x:auto}
+pre{background:#0c0b12;border:1px solid #393142;border-radius:5px;padding:18px;overflow-x:auto;margin:14px 0 22px;box-shadow:inset 3px 0 0 var(--gold2)}code{font-family:"JetBrains Mono",monospace;font-size:.82rem;color:#e8d8bd;line-height:1.65}p code,li code{background:#302838;padding:2px 5px;border-radius:3px;color:#edc98e}.code-label{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;margin-top:22px}.copy{background:transparent;border:1px solid var(--line);color:var(--gold);padding:5px 9px;cursor:pointer;border-radius:3px}.copy:hover{background:#302838}
+.math{background:#201c28;border:1px solid var(--line);padding:16px 20px;text-align:center;font-family:Georgia,serif;font-size:1.25rem;color:#f0d9a9;margin:14px 0}.gamebox{border:1px solid var(--gold2);background:#17141f;padding:24px;margin:22px 0}.gamebox h3{margin-top:0}.gameframe{min-height:180px;display:grid;place-items:center;border:1px dashed #725d48;background:#100f18;text-align:center;padding:22px;color:var(--muted)}.tag{display:inline-block;border:1px solid var(--gold2);color:var(--gold);padding:3px 8px;font-size:.72rem;margin:3px}.footer{text-align:center;padding:45px 20px;color:var(--muted);border-top:1px solid var(--line);font-size:.82rem}.footer strong{font-family:Cinzel;color:var(--gold);font-weight:500}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:35px 20px}.sidebar{position:static;border-left:0;border-bottom:1px solid var(--line);padding:0 0 18px}.sidebar nav{display:flex;gap:12px;flex-wrap:wrap}.sidebar a{display:inline-block}.topbar{align-items:flex-start;flex-direction:column}.level-grid{grid-template-columns:1fr}}
+.gamewrap{position:relative;width:100%;aspect-ratio:1600/860;border:1px solid var(--gold2);background:#151126;overflow:hidden}.gamewrap iframe{position:absolute;left:0;top:0;width:1600px;height:860px;border:0;display:block;transform-origin:0 0}.gameshield{position:absolute;inset:0;display:grid;place-items:center;background:#11101a99;cursor:pointer;color:var(--gold);font-family:Cinzel,serif;letter-spacing:.14em;font-size:1.1rem}.gameshield.hide{display:none}.gamebar{display:flex;gap:10px;margin:12px 0 4px}.controls{margin-top:8px}.gamewrap:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;border:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">HERACLES · ARCHIVO DE DESARROLLO</div>
+  <nav><a href="#informe">Informe</a><a href="#niveles">Niveles</a><a href="#mecanicas">Mecánicas</a><a href="#codigo">Código</a><a href="#juego">Juego</a></nav>
+</header>
+<section class="hero">
+  <div>
+    <div class="eyebrow">Informe de proyecto · JavaScript · p5.js</div>
+    <h1>LOS TRABAJOS<br>DE HÉRCULES</h1>
+    <div class="ornament"></div>
+    <p>Implementación de mecánicas y desarrollo de un videojuego de estrategia por turnos inspirado en la mitología griega.</p>
+    <a class="btn" href="#informe">EXPLORAR EL PROYECTO</a>
+    <a class="btn secondary" href="#juego">IR AL JUEGO</a>
+  </div>
+</section>
+
+<div class="layout">
+<aside class="sidebar">
+  <strong>CONTENIDO</strong>
+  <nav>
+    <a href="#informe">01 · Introducción</a>
+    <a href="#objetivos">02 · Objetivos</a>
+    <a href="#estructura">03 · Estructura</a>
+    <a href="#niveles">04 · Los niveles</a>
+    <a href="#ajedrez">05 · Patrones de movimiento</a>
+    <a href="#distancias">06 · Modelos matemáticos</a>
+    <a href="#arquitectura">07 · Arquitectura</a>
+    <a href="#mecanicas">08 · Mecánicas GBGS</a>
+    <a href="#resultados">09 · Resultados</a>
+    <a href="#ia">10 · Uso de IA</a>
+    <a href="#referencias">11 · Referencias</a>
+  </nav>
+</aside>
+
+<main>
+<section class="section" id="informe">
+<h2>01. Introducción</h2>
+<p class="lead">Uno de los personajes más conocidos de la mitología griega en la cultura popular es Hércules, héroe conocido por su fuerza y por los doce trabajos que tuvo que realizar bajo las órdenes del rey Euristeo.</p>
+<p>De acuerdo con una de las versiones más difundidas del mito, Hércules fue obligado a cumplir estas tareas como parte de un proceso de expiación por haber asesinado a su familia en un ataque de locura inducido por Hera. Los trabajos consistían en enfrentar criaturas peligrosas, superar obstáculos y completar misiones que parecían imposibles para cualquier ser humano.</p>
+<p>Entre ellas se encuentran la derrota del león de Nemea, la captura de la cierva de Cerinea, la captura del jabalí de Erimanto y el enfrentamiento con Cerbero, el guardián del inframundo. Estos cuatro trabajos se toman como referencia para construir un videojuego de estrategia por turnos sobre un tablero. En lugar de reproducir literalmente los relatos mitológicos, se reinterpretan sus personajes y situaciones mediante desafíos que requieren planificación, observación y toma de decisiones.</p>
+<p>Cada nivel presenta un enemigo con un comportamiento particular. Por esta razón, el jugador no puede aplicar una única estrategia durante toda la partida: debe estudiar los patrones de movimiento de cada enemigo y aprovechar las características del escenario para alcanzar el objetivo.</p>
+<p>El videojuego fue desarrollado utilizando JavaScript, p5.js y la biblioteca p5.quadrille, que permite representar y manipular estructuras de cuadrícula. La implementación se basa en programación orientada a objetos, con clases que representan las entidades del juego, sus atributos y sus comportamientos.</p>
+</section>
+
+<section class="section" id="objetivos">
+<h2>02. Objetivos</h2>
+<h3>2.1. Objetivo general</h3>
+<p>Desarrollar un videojuego de estrategia por turnos inspirado en los trabajos de Hércules, utilizando un tablero bidimensional y diferentes algoritmos de movimiento e interacción para representar los comportamientos de los enemigos.</p>
+<h3>2.2. Objetivos específicos</h3>
+<ul>
+<li>Diseñar diferentes niveles basados en episodios de la mitología griega.</li>
+<li>Implementar entidades con atributos y comportamientos propios mediante programación orientada a objetos.</li>
+<li>Construir algoritmos de movimiento que permitan representar patrones de persecución, evasión, desplazamiento y embestida.</li>
+<li>Utilizar estructuras de cuadrícula para controlar las posiciones de los personajes y los obstáculos.</li>
+<li>Diseñar desafíos que requieran que el jugador analice los movimientos de los enemigos antes de actuar.</li>
+</ul>
+</section>
+
+<section class="section" id="estructura">
+<h2>03. Decisiones de diseño</h2>
+<h3>3.1. Estructura general del videojuego</h3>
+<p>El videojuego se desarrolla sobre un tablero de 8 × 8 casillas. Cada casilla representa una posición que puede estar ocupada por un personaje, un enemigo, un obstáculo o un elemento del escenario.</p>
+<p>El jugador controla a Hércules y Yolao, el sobrino de Hércules, quien lo ayudó a completar sus misiones. Los movimientos se realizan por turnos y las acciones de los enemigos dependen de las condiciones particulares de cada nivel.</p>
+<p>La arquitectura del programa se construyó mediante clases. La clase <code>Entidad</code> funciona como base para los elementos que ocupan posiciones en el tablero. A partir de ella se derivan personajes, obstáculos y enemigos. También se utilizan clases especializadas, como <code>Animales</code>, <code>Leon</code>, <code>Cierva</code>, <code>Jabali</code> y <code>Cerbero</code>, que permiten separar los comportamientos de cada entidad.</p>
+<div class="code-label"><span>Fragmento 1 · Tablero y cuadrícula</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>class Tablero {
+  constructor() {
+    this.filas = 8;
+    this.columnas = 8;
+
+    this.cuadricula = createQuadrille(
+      this.columnas,
+      this.filas
+    );
+
+    this.cuadricula.fill(
+      this.colorClaro,
+      this.colorOscuro
+    );
+  }
+}</code></pre>
+<p class="muted">El fragmento muestra la creación de una cuadrícula de ocho filas por ocho columnas mediante p5.quadrille.</p>
+</section>
+
+<section class="section" id="niveles">
+<h2>04. Inspiración mitológica y diseño de los niveles</h2>
+<p>Los niveles corresponden a cuatro de los doce trabajos tradicionales de Hércules. Cada uno se adaptó para convertirse en un desafío estratégico.</p>
+<div class="level-grid">
+<div class="level"><div class="num">NIVEL 01</div><h4>León de Nemea</h4><p>El león se desplaza en ocho direcciones y busca alejarse de sus perseguidores. Yolao ayuda a amenazar sus posiciones para conducirlo hasta la cueva.</p></div>
+<div class="level"><div class="num">NIVEL 02</div><h4>Cierva de Cerinea</h4><p>La cierva se mueve en direcciones ortogonales y evita a los personajes. El objetivo es conducirla hasta una trampa sin hacerle daño.</p></div>
+<div class="level"><div class="num">NIVEL 03</div><h4>Jabalí de Erimanto</h4><p>El jabalí persigue objetivos y puede preparar embestidas en línea recta de hasta tres casillas. Hay que guiarlo hasta Micenas.</p></div>
+<div class="level"><div class="num">NIVEL 04</div><h4>Cerbero</h4><p>Cerbero sigue una secuencia de movimientos en L. El jugador debe anticipar sus desplazamientos e interceptarlo.</p></div>
+</div>
+<h3>4.1. León de Nemea</h3>
+<p>En el mito, el león de Nemea era una criatura cuya piel era impenetrable. Cuando Hércules lo enfrentó, se dio cuenta de que las armas eran inútiles. Tuvo que plantear una estrategia: guiar al león a su cueva y allí atacarlo. En el videojuego, el desafío consiste en utilizar a Yolao para amenazar al león y limitar sus posibilidades de movimiento, mientras Hércules aprovecha el escenario para conducirlo hasta su cueva.</p>
+<h3>4.2. Cierva de Cerinea</h3>
+<p>La cierva era un animal sagrado para Artemisa, caracterizada por su velocidad y sus cuernos dorados. La tarea de Hércules consistía en capturarla sin hacerle daño. En el videojuego, el objetivo no es eliminarla, sino conducirla hasta una trampa. El jugador debe anticipar sus desplazamientos y aprovechar los obstáculos.</p>
+<h3>4.3. Jabalí de Erimanto</h3>
+<p>El jabalí debía ser capturado vivo. En el videojuego puede desplazarse hacia sus objetivos y preparar embestidas en línea recta. Antes de ejecutar una embestida, identifica una dirección y una trayectoria que se muestran al jugador. El objetivo consiste en conducirlo hasta la casilla denominada Micenas.</p>
+<h3>4.4. Cerbero</h3>
+<p>Cerbero es el perro de varias cabezas que custodia la entrada al inframundo. En el videojuego sigue un patrón de desplazamiento en forma de L. El jugador debe observar la secuencia y anticipar las posiciones que ocupará para interceptarlo o limitar sus movimientos hasta alcanzar la condición de victoria.</p>
+</section>
+
+<section class="section" id="ajedrez">
+<h2>05. Comportamientos inspirados en el ajedrez</h2>
+<p>Para diseñar los movimientos de los enemigos se tomaron como referencia algunos patrones de desplazamiento de las piezas del ajedrez. Estos patrones se adaptaron a las reglas del videojuego y se combinaron con condiciones particulares de persecución, evasión, obstáculos y objetivos.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Enemigo</th><th>Referencia ajedrecística</th><th>Movimiento implementado</th><th>Regla adicional</th></tr></thead>
+<tbody>
+<tr><td><strong>León</strong></td><td>Rey</td><td>Una casilla en cualquiera de las ocho direcciones.</td><td>Busca maximizar la distancia Chebyshev respecto a su objetivo y evita posiciones amenazadas.</td></tr>
+<tr><td><strong>Cierva</strong></td><td>Torre, adaptada</td><td>Una casilla horizontal o vertical por turno.</td><td>Evalúa las casillas disponibles y escoge las que maximizan la distancia Manhattan.</td></tr>
+<tr><td><strong>Jabalí</strong></td><td>Rey, adaptado</td><td>Movimiento normal de una casilla en ocho direcciones.</td><td>Puede preparar una embestida recta de hasta tres casillas; los obstáculos bloquean su trayectoria.</td></tr>
+<tr><td><strong>Cerbero</strong></td><td>Caballo</td><td>Salto en L: dos casillas en un eje y una en el perpendicular.</td><td>Sigue una secuencia fija de desplazamientos y puede saltar sobre otras entidades, pero no aterrizar en obstáculos ni sobre Yolao.</td></tr>
+</tbody></table></div>
+<h3>5.1. El león: movimiento inspirado en el rey</h3>
+<p>El rey puede desplazarse una casilla en cualquiera de las ocho direcciones. El león utiliza un patrón semejante, pero su algoritmo busca alejarlo de sus perseguidores y evitar su captura.</p>
+<div class="code-label"><span>Fragmento 2 · Generación de movimientos del león</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>for (let deltaFila = -1; deltaFila &lt;= 1; deltaFila++) {
+  for (let deltaColumna = -1; deltaColumna &lt;= 1; deltaColumna++) {
+    if (deltaFila !== 0 || deltaColumna !== 0) {
+      let nuevaFila = this.fila + deltaFila;
+      let nuevaColumna = this.columna + deltaColumna;
+
+      // Se comprueba que la casilla sea válida,
+      // esté libre y no esté amenazada.
+    }
+  }
+}</code></pre>
+<p>Una vez generadas las casillas válidas, el algoritmo calcula la distancia Chebyshev a Hércules y conserva las posiciones que producen la mayor distancia.</p>
+<div class="code-label"><span>Fragmento 3 · Selección de la mayor distancia</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>let distanciaC = Math.max(
+  Math.abs(casilla.fila - personaje.fila),
+  Math.abs(casilla.columna - personaje.columna)
+);
+
+if (distanciaC &gt; mayorDistancia) {
+  mayorDistancia = distanciaC;
+  casillasMejores = [casilla];
+}</code></pre>
+<h3>5.2. La cierva: movimiento inspirado en la torre</h3>
+<p>La torre se desplaza por filas y columnas, sin diagonales. La cierva utiliza esas mismas direcciones generales, pero limita su movimiento a una casilla por turno. Su algoritmo evalúa las posiciones disponibles y selecciona las que aumentan la distancia respecto al personaje que se toma como referencia.</p>
+<div class="code-label"><span>Fragmento 4 · Direcciones ortogonales de la cierva</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>let direcciones = [
+  [-1, 0], // arriba
+  [0, 1],  // derecha
+  [1, 0],  // abajo
+  [0, -1]  // izquierda
+];</code></pre>
+<h3>5.3. El jabalí: movimiento normal y embestida</h3>
+<p>El movimiento normal se inspira en el rey. La embestida es una mecánica propia: el jabalí revisa ocho direcciones y examina hasta tres casillas. Si detecta a Hércules o Yolao en una trayectoria libre, anuncia el ataque antes de ejecutarlo.</p>
+<div class="code-label"><span>Fragmento 5 · Alcance y detección de embestida</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>this.alcanceEmbestida = 3;
+
+for (let paso = 1; paso &lt;= this.alcanceEmbestida; paso++) {
+  let nuevaFila = this.fila + deltaFila * paso;
+  let nuevaColumna = this.columna + deltaColumna * paso;
+
+  if (!tablero.cuadricula.isValid(nuevaFila, nuevaColumna)) {
+    break;
+  }
+
+  // Si hay un obstáculo, la trayectoria se bloquea.
+}</code></pre>
+<h3>5.4. Cerbero: movimiento inspirado en el caballo</h3>
+<p>El caballo se desplaza en L y puede saltar sobre otras piezas. Cerbero adopta los ocho desplazamientos posibles del caballo y los recorre mediante un índice que avanza dentro de un patrón fijo.</p>
+<div class="code-label"><span>Fragmento 6 · Patrón de Cerbero</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>this.patron = [
+  [2, 1], [1, 2], [-1, 2], [-2, 1],
+  [-2, -1], [-1, -2], [1, -2], [2, -1]
+];
+
+let movimiento = this.patron[indice];
+let nuevaFila = this.fila + movimiento[0];
+let nuevaColumna = this.columna + movimiento[1];</code></pre>
+</section>
+
+<section class="section" id="distancias">
+<h2>06. Modelos matemáticos para el cálculo de distancias</h2>
+<p>El diseño de los comportamientos de los enemigos requiere establecer qué tan cerca o lejos se encuentran dos entidades dentro del tablero. Para ello se implementaron dos métricas: la distancia de Manhattan y la distancia de Chebyshev.</p>
+<h3>6.1. Distancia de Manhattan</h3>
+<p>La distancia de Manhattan calcula la separación entre dos puntos sumando las diferencias absolutas de sus coordenadas. Considera desplazamientos horizontales y verticales, sin incluir diagonales.</p>
+<div class="math">d<sub>M</sub>(P,Q) = |x<sub>1</sub> − x<sub>2</sub>| + |y<sub>1</sub> − y<sub>2</sub>|</div>
+<p>En el videojuego se utiliza en el comportamiento de la cierva, que se desplaza en direcciones ortogonales y evalúa qué posiciones le permiten alejarse de su perseguidor.</p>
+<div class="code-label"><span>Fragmento 7 · Cálculo Manhattan</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>let distancia = Math.abs(casilla.fila - personaje.fila)
+              + Math.abs(casilla.columna - personaje.columna);</code></pre>
+<h3>6.2. Distancia de Chebyshev</h3>
+<p>La distancia de Chebyshev corresponde al máximo valor entre las diferencias absolutas de las coordenadas. En una cuadrícula donde se permite el movimiento diagonal, equivale al número mínimo de movimientos de rey necesarios para llegar de una casilla a otra si no hay obstáculos.</p>
+<div class="math">d<sub>C</sub>(P,Q) = max(|x<sub>1</sub> − x<sub>2</sub>|, |y<sub>1</sub> − y<sub>2</sub>|)</div>
+<p>En el videojuego se utiliza para evaluar la proximidad entre el león y los personajes, considerando que puede desplazarse horizontal, vertical y diagonalmente.</p>
+<div class="code-label"><span>Fragmento 8 · Cálculo Chebyshev</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>return Math.max(
+  Math.abs(fila1 - fila2),
+  Math.abs(columna1 - columna2)
+);</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Característica</th><th>Manhattan</th><th>Chebyshev</th></tr></thead>
+<tbody>
+<tr><td>Fórmula</td><td>|Δx| + |Δy|</td><td>max(|Δx|, |Δy|)</td></tr>
+<tr><td>Direcciones consideradas</td><td>Horizontal y vertical</td><td>Horizontal, vertical y diagonal</td></tr>
+<tr><td>Movimiento asociado</td><td>Como una torre que avanza una casilla por movimiento</td><td>Como un rey que avanza una casilla por movimiento</td></tr>
+<tr><td>Uso en el proyecto</td><td>Evaluación de distancia para la cierva</td><td>Evaluación de distancia y proximidad para el león; también se usa en el jabalí</td></tr>
+</tbody></table></div>
+<p>Por ejemplo, para P = (2, 2) y Q = (5, 4), la distancia Manhattan es 5, mientras que la distancia Chebyshev es 3. La diferencia aparece porque Manhattan suma los desplazamientos de ambos ejes, mientras que Chebyshev permite considerar el avance diagonal.</p>
+</section>
+
+<section class="section" id="arquitectura">
+<h2>07. Arquitectura orientada a objetos</h2>
+<p>El programa utiliza una estructura de herencia para organizar las entidades del videojuego. La clase <code>Entidad</code> contiene atributos generales, como fila, columna e imagen, y métodos para dibujar las entidades y comprobar si ocupan una casilla.</p>
+<div class="code-label"><span>Fragmento 9 · Clase base Entidad</span><button class="copy" onclick="copyCode(this)">Copiar</button></div>
+<pre><code>class Entidad {
+  constructor(fila, columna, imagen) {
+    this.fila = fila;
+    this.columna = columna;
+    this.imagen = imagen;
+  }
+
+  ocupaCasilla(fila, columna) {
+    if (this.activo === false) return false;
+    return this.fila === fila &amp;&amp; this.columna === columna;
+  }
+}</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>Clase</th><th>Responsabilidad principal</th></tr></thead>
+<tbody>
+<tr><td><code>Entidad</code></td><td>Atributos y operaciones comunes: posición, imagen, dibujo y ocupación.</td></tr>
+<tr><td><code>Hercules</code> / <code>Yolao</code></td><td>Representan los personajes controlados por el jugador y sus movimientos.</td></tr>
+<tr><td><code>Obstaculo</code> / <code>ElementoEscenario</code></td><td>Representan bloqueos y elementos visuales u objetivos del escenario.</td></tr>
+<tr><td><code>Enemigo</code> / <code>Animales</code></td><td>Agrupan atributos generales de los enemigos y las criaturas.</td></tr>
+<tr><td><code>Leon</code>, <code>Cierva</code>, <code>Jabali</code>, <code>Cerbero</code></td><td>Implementan reglas y algoritmos particulares de cada enemigo.</td></tr>
+<tr><td><code>Nivel</code></td><td>Coordina interacciones, ocupación, amenazas y movimientos del nivel.</td></tr>
+<tr><td><code>Juego</code></td><td>Administra niveles, vidas, reinicios y condiciones generales de victoria.</td></tr>
+</tbody></table></div>
+<p>Esta separación permite organizar el código y facilita la incorporación de nuevos enemigos o niveles. Por ejemplo, el jabalí necesita atributos adicionales para almacenar su estado, objetivo, dirección de embestida y trayectoria; Cerbero necesita un patrón y un índice para determinar el siguiente desplazamiento.</p>
+</section>
+
+<section class="section" id="mecanicas">
+<h2>08. Análisis de mecánicas GBGS</h2>
+<p>Durante el diseño también se tuvieron en cuenta conceptos y mecánicas descritos en la documentación de GBGS. Su análisis permitió relacionar algunas decisiones de implementación con principios de diseño de videojuegos basados en cuadrículas.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mecánica</th><th>¿Qué propone?</th><th>¿Qué existe en el proyecto?</th><th>Evaluación</th></tr></thead>
+<tbody>
+<tr><td><strong>Walk</strong></td><td>Desplazamiento de entidades dentro de una cuadrícula.</td><td>Hércules, Yolao y los enemigos cambian de posición según las reglas del tablero.</td><td><span class="tag">Relación conceptual</span> Hay movimiento sobre una cuadrícula, pero no se usan todos los mecanismos específicos de Walk.</td></tr>
+<tr><td><strong>Behave</strong></td><td>Integración del estado, comportamiento y representación de los objetos.</td><td>Las entidades guardan atributos y métodos mediante clases. Se dibujan manualmente con <code>image()</code>.</td><td><span class="tag">Aproximación parcial</span> No se usa el mecanismo <code>display</code> de Quadrille para almacenar y representar los objetos en las celdas.</td></tr>
+<tr><td><strong>Meet</strong></td><td>Protocolo de comunicación entre objetos cuando se encuentran.</td><td>Hay comprobaciones de ocupación, proximidad y colisión, resueltas principalmente desde <code>Nivel</code> o mediante consultas directas.</td><td><span class="tag">No implementada</span> No existe un protocolo general de mensajes descentralizado entre los objetos involucrados.</td></tr>
+</tbody></table></div>
+<h3>8.1. Walk</h3>
+<p>La mecánica Walk se relaciona con el desplazamiento de entidades dentro de un tablero. En el proyecto, los personajes se mueven por una cuadrícula y su posición cambia de acuerdo con las reglas del nivel. Sin embargo, la implementación no utiliza todos los componentes y mecanismos específicos descritos por GBGS. Por tanto, se reconoce una relación conceptual con Walk, pero no una implementación completa en el sentido estricto de su documentación.</p>
+<h3>8.2. Behave</h3>
+<p>Behave propone que los objetos integren su estado, comportamiento y representación. En el proyecto se aplican principios similares mediante programación orientada a objetos: cada entidad almacena información propia y dispone de métodos para realizar acciones. No obstante, los objetos se dibujan manualmente mediante métodos que utilizan <code>image()</code> y no se almacenan en las celdas del quadrille mediante el mecanismo <code>display</code> descrito en la documentación. Por ello, se considera una aproximación parcial, no una implementación directa de la mecánica completa.</p>
+<h3>8.3. Meet</h3>
+<p>Meet plantea un protocolo de comunicación entre objetos cuando se encuentran, de manera que tanto el objeto que se desplaza como el objeto encontrado puedan intervenir en la resolución de la interacción. En el proyecto existen comprobaciones de ocupación, detección de proximidad y condiciones de colisión. Sin embargo, estas interacciones se resuelven principalmente desde la clase <code>Nivel</code> o mediante consultas directas entre entidades. No se implementa un protocolo general de mensajes descentralizado. Por esta razón, Meet no se considera implementada, aunque sus conceptos permiten identificar posibilidades de mejora.</p>
+</section>
+
+<section class="section" id="resultados">
+<h2>09. Resultados y trabajo futuro</h2>
+<h3>9.1. Resultados obtenidos</h3>
+<p>Se desarrolló un videojuego funcional compuesto por cuatro niveles, cada uno inspirado en un trabajo de Hércules y con un enemigo que presenta un comportamiento diferente.</p>
+<ul>
+<li>Tablero bidimensional de 8 × 8 casillas.</li>
+<li>Movimiento de personajes mediante controles de teclado.</li>
+<li>Enemigos con algoritmos de desplazamiento y objetivos particulares.</li>
+<li>Obstáculos que modifican las posibilidades de movimiento.</li>
+<li>Detección de ocupación de casillas y condiciones de captura.</li>
+<li>Cálculo de distancias para orientar los comportamientos de los enemigos.</li>
+<li>Mecánica de embestida con representación visual de su trayectoria.</li>
+<li>Sistema de vidas y reinicio de niveles.</li>
+<li>Condiciones de victoria específicas para cada desafío.</li>
+</ul>
+<p>Uno de los principales resultados fue la construcción de comportamientos diferenciados. Aunque todos los enemigos comparten una estructura general, cada uno requiere reglas y algoritmos particulares, lo que permite que los niveles presenten dificultades distintas.</p>
+<h3>9.2. Trabajo futuro</h3>
+<ul>
+<li>Incorporar nuevos trabajos de Hércules para ampliar la cantidad de niveles.</li>
+<li>Explorar una implementación más cercana a las mecánicas Walk, Behave y Meet descritas por GBGS.</li>
+<li>Mejorar la modularidad de las interacciones entre entidades mediante protocolos de comunicación.</li>
+<li>Incorporar nuevos patrones de movimiento y algoritmos de persecución.</li>
+<li>Ampliar la variedad de obstáculos y elementos interactivos.</li>
+<li>Mejorar las animaciones y los efectos visuales de los personajes.</li>
+<li>Ajustar la dificultad de los niveles y evaluar diferentes estrategias de resolución.</li>
+<li>Incorporar la mecánica de Shine para efectos visuales.</li>
+</ul>
+</section>
+
+<section class="section" id="ia">
+<h2>10. Declaración de uso de inteligencia artificial</h2>
+<p>Durante el desarrollo del proyecto se utilizó ChatGPT como herramienta de apoyo para la comprensión de conceptos de programación, la exploración de alternativas de diseño, la revisión y depuración de fragmentos de código y la organización de la documentación del proyecto.</p>
+<p>La herramienta también se empleó como apoyo para analizar posibles soluciones a problemas de implementación y comprender conceptos matemáticos y algorítmicos relacionados con el funcionamiento del videojuego.</p>
+<p>Sin embargo, las decisiones de diseño, la selección de los desafíos, la definición de los comportamientos de los personajes y la construcción e integración del proyecto fueron responsabilidad de la autora. Las sugerencias generadas mediante inteligencia artificial fueron revisadas, comprendidas y adaptadas de acuerdo con las necesidades del proyecto.</p>
+<p>Se reconoce el uso de esta herramienta como apoyo durante el proceso de desarrollo, sin atribuirle la autoría del trabajo ni sustituir la comprensión y participación de la autora en su implementación.</p>
+</section>
+
+<section class="section" id="referencias">
+<h2>11. Referencias</h2>
+<ul>
+<li>The Metropolitan Museum of Art. (s. f.). <em>The Labors of Herakles</em>. <a href="https://www.metmuseum.org/essays/the-labors-of-herakles" target="_blank" rel="noreferrer">Consultar recurso</a>.</li>
+<li>J. Paul Getty Museum. (s. f.). <em>The Twelve Labors of Herakles</em>. <a href="https://www.getty.edu/education/k-12-learning/the-twelve-labors-of-herakles/" target="_blank" rel="noreferrer">Consultar recurso</a>.</li>
+<li>GBGS. (s. f.). <em>Walk</em>. <a href="https://gbgs.gitlab.io/docs/mechanics/walk/" target="_blank" rel="noreferrer">Consultar documentación</a>.</li>
+<li>GBGS. (s. f.). <em>Behave</em>. <a href="https://gbgs.gitlab.io/docs/mechanics/behave/" target="_blank" rel="noreferrer">Consultar documentación</a>.</li>
+<li>GBGS. (s. f.). <em>Meet</em>. <a href="https://gbgs.gitlab.io/docs/mechanics/meet/" target="_blank" rel="noreferrer">Consultar documentación</a>.</li>
+<li>GBGS. (s. f.). <em>Documentation</em>. <a href="https://gbgs.gitlab.io/docs/" target="_blank" rel="noreferrer">Consultar documentación</a>.</li>
+<li>p5.js. (s. f.). <em>Reference</em>. <a href="https://p5js.org/reference/" target="_blank" rel="noreferrer">Consultar referencia</a>.</li>
+<li>p5.quadrille. (s. f.). <em>Library documentation</em>. <a href="https://github.com/objetos/p5.quadrille" target="_blank" rel="noreferrer">Consultar biblioteca</a>.</li>
+</ul>
+</section>
+
+<section class="section" id="juego">
+<h2>Juega: los trabajos de Hércules</h2>
+<div class="gamebox">
+<p class="muted" style="margin-top:0">Haz clic en el recuadro para darle el foco al juego y usa el teclado. Si la pantalla se ve pequeña, usa el botón de pantalla completa.</p>
+<div class="gamewrap" id="gamewrap">
+  <iframe id="gameframe" src="juego/index.html" title="Los trabajos de Hércules" loading="lazy" allow="fullscreen" tabindex="0"></iframe>
+  <div class="gameshield" id="gameshield"><span>▶ Clic para jugar</span></div>
+</div>
+<div class="gamebar">
+  <button class="copy" id="fsbtn" type="button">Pantalla completa</button>
+  <button class="copy" id="reloadbtn" type="button">Reiniciar juego</button>
+</div>
+<div class="controls">
+  <span class="tag">← ↑ ↓ → · Hércules</span>
+  <span class="tag">W A S D · Yolao</span>
+  <span class="tag">Enter · confirmar movimiento de Yolao</span>
+  <span class="tag">H · avanzar tras una victoria</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<footer class="footer"><strong>HERACLES</strong><br>Informe de implementación · Videojuego de estrategia por turnos</footer>
+<script>
+function copyCode(button){
+  const code = button.parentElement.nextElementSibling.innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old=button.textContent; button.textContent="Copiado";
+    setTimeout(()=>button.textContent=old,1200);
+  }).catch(()=>{button.textContent="Selecciona el código";});
+}
+
+(function(){
+  const frame=document.getElementById('gameframe'),shield=document.getElementById('gameshield'),wrap=document.getElementById('gamewrap');
+  function fit(){const w=wrap.clientWidth,h=wrap.clientHeight,k=Math.min(w/1600,h/860);frame.style.transform='translate('+((w-1600*k)/2)+'px,'+((h-860*k)/2)+'px) scale('+k+')';}
+  new ResizeObserver(fit).observe(wrap);document.addEventListener('fullscreenchange',fit);fit();
+  function focusGame(){shield.classList.add('hide');try{frame.contentWindow.focus();}catch(e){frame.focus();}}
+  shield.addEventListener('click',focusGame);
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))shield.classList.remove('hide');});
+  document.getElementById('fsbtn').addEventListener('click',()=>{(wrap.requestFullscreen||wrap.webkitRequestFullscreen).call(wrap);setTimeout(focusGame,300);});
+  document.getElementById('reloadbtn').addEventListener('click',()=>{frame.src=frame.src;shield.classList.remove('hide');});
+  window.addEventListener('keydown',e=>{if(!shield.classList.contains('hide')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();});
+})();
+</script>
+</body>
+</html>
